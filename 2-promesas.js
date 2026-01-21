@@ -64,3 +64,34 @@ const pedirHora = new Promise((resolve, reject) => {
 pedirHora
   .then((result) => console.log(result))
   .catch((error) => console.error(error));
+
+/* 
+  3. Programar promesa que ejecute un bloque de código que haga lento el navegador
+*/
+
+console.log('INICIO: El profe entra en la sala');
+
+const promesaPesada = new Promise((resolve, reject) => {
+  console.log('Dentro de la promesa...Esto se pondrá lento');
+  console.log('El navegador se va a congelar ahora...No desesperes'); // si intentamos seleccionar texto, no podremos
+
+  // Bloqueo sincrono
+
+  const tiempoInicio = Date.now();
+  let tiempoActual = tiempoInicio;
+
+  while (tiempoActual < tiempoInicio + 5000) {
+    // Computador: no hagas nada, actualiza la hora y sigue...
+    // Esto va a ocupar el 100% de la atención del hilo principal
+    tiempoActual = Date.now();
+  }
+
+  // Cuando termine el bucle, se resuelve la promesa
+  resolve('Trabajo pesado terminado!');
+});
+
+promesaPesada.then((mensaje) => {
+  console.log('THEN ->', mensaje);
+});
+
+console.log('Drop the mic');
